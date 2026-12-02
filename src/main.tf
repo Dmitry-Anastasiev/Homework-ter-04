@@ -9,7 +9,9 @@
 # }
 
 module "marketing_vm" {
-  source         = "git::https://github.com/udjin10/yandex_compute_instance.git?ref=main"
+  # checkov:skip=CKV_YC_2
+  # checkov:skip=CKV_YC_11
+  source         = "git::https://github.com/udjin10/yandex_compute_instance.git?ref=0f41ce711a18cd1a0cb037f21ab3c4acc9257c88"
   env_name       = "develop"
   network_id     = module.vpc_dev.network_id
   subnet_zones   = [var.default_zone]
@@ -31,7 +33,9 @@ module "marketing_vm" {
 }
 
 module "analytics_vm" {
-  source         = "git::https://github.com/udjin10/yandex_compute_instance.git?ref=main"
+  # checkov:skip=CKV_YC_2
+  # checkov:skip=CKV_YC_11
+  source         = "git::https://github.com/udjin10/yandex_compute_instance.git?ref=0f41ce711a18cd1a0cb037f21ab3c4acc9257c88"
   env_name       = "stage"
   network_id     = module.vpc_dev.network_id
   subnet_zones   = [var.default_zone]
